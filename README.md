@@ -26,6 +26,4 @@ Executing `parse_features.sh` completed database structural counts for **16,454 
 
 **Why this matters:**  The dataset contains similar numbers of features annotated on the Watson and Crick strands, with `8,222 Watson` and `7,812 Crick` assignments. The workflow demonstrates how command-line tools can rapidly profile structural characteristics of genomic annotation datasets while maintaining a lightweight processing approach.
  
-The near 1:1 Watson-to-Crick ratio verifies balanced sequence transcription on complementary strands. This tool forms the foundation for mapping genomic intervals and addresses the **off-by-one index mismatch** between computer scientists (0-indexed BED files) and biologists (1-indexed GFF files).
-
 *For additional methodology, analysis, and visualizations, refer to **`YeastFeatures_ParserETL_PARSING (Report)`**.*
