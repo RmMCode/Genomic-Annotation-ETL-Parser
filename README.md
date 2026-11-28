@@ -18,7 +18,7 @@ Genome annotation tables such as `SGD_features.tab` contain structured records d
 *   **Lightweight Extraction:** It processes data row-by-row directly inside standard streams. Slicing column intervals is handled by `cut`, anchor filtering by `grep` regexes, and complex formatting by `awk`.
 
 ### Results & Data Interpretation
-Executing `parse_features.sh` completed database structural counts for **16,454 genomic features** in **under 12 milliseconds**:
+Executing `parse_features.sh` successfully profiled **16,454 genomic features**. In a local times execution, the complete profiling workflow processed the dataset in **approximately 0.17 seconds**:
 *   **Verified Features:** `5,155`
 *   **Uncharacterized Sequences:** `728`
 *   **Watson Strand Mapping [W]:** `8,222` (49.97% proportion)
