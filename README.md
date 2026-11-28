@@ -27,3 +27,16 @@ Executing `parse_features.sh` completed database structural counts for **16,454 
 **Why this matters:**  The dataset contains similar numbers of features annotated on the Watson and Crick strands, with `8,222 Watson` and `7,812 Crick` assignments. The workflow demonstrates how command-line tools can rapidly profile structural characteristics of genomic annotation datasets while maintaining a lightweight processing approach.
  
 *For additional methodology, analysis, and visualizations, refer to **`YeastFeatures_ParserETL_PARSING (Report)`**.*
+
+## Verified Example Execution
+The workflow was tested locally on `SGD_features.tab`. It successfully profiled
+16,454 genomic features, including 5,155 verified and 728 uncharacterized
+features, and identified 8,222 Watson-strand and 7,812 Crick-strand assignments.
+
+### Annotation Profile
+![Successful genomic annotation profiling](images/annotation_profile_summary.png)
+
+### Feature Taxonomy and Successful Completion
+![Successful feature taxonomy profiling](images/feature_taxonomy_execution.png)
+
+A local timed execution completed in approximately 0.17 seconds.
