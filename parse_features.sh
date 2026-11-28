@@ -1,13 +1,14 @@
 #!/bin/bash
 
 ## parse_features.sh
-# Description: High-Performance Yeast Genomic Feature Extraction & ETL Pipeline
+# Description: Stream-Oriented Yeast Genomic Feature Profiling Pipeline.
 # Author: Rishit Maiti (Computer Science Major / Data Science and Biology Dual Minors)
 # Date: 2026-08-23
 
 ## Design Philosophy: "Dead programs tell no lies" (Fail-fast bash orchestration)
 # This script processes the Yeast Saccharomyces Genome Database (SGD) features
-# file entirely in stream buffers, maintaining an O(1) memory footprint.
+# file entirely in stream buffers, using stream-oriented Unix tools to minimize
+# any unnecessary in-memory data loading.
 
 
 set -u          # Exit immediately if any unassigned variable is referenced
@@ -40,7 +41,7 @@ if [ ! -r "$INPUT_FILE" ]; then
     exit 1
 fi
 
-### Main ETL Execution ###  
+## Main Profiling Workflow 
 echo -e "${CYAN}================================================================${RESET}"
 echo -e "${BOLD}🧬 GENOMIC FEATURE ANNOTATION PARSING PIPELINE 🧬${RESET}"
 echo -e "${CYAN}================================================================${RESET}"
@@ -82,7 +83,7 @@ echo -e "--------------------------------------------------------"
 printf "${BOLD}%-10s  %-30s${RESET}\n" "Count" "Feature Type"
 echo -e "--------------------------------------------------------"
 
-# Stream pipeline: Extract Column 2, sort, count occurrences, sort descending, grab top 10
+# Extract Column 2, count feature-class occurrences, sort by frequency, and display the top 10
 cut -f 2 "$INPUT_FILE" | sort | uniq -c | sort -rn | head -n 10 | awk '{
     count = $1;
     $1 = ""; # Remove the count from the print buffer
@@ -92,5 +93,5 @@ cut -f 2 "$INPUT_FILE" | sort | uniq -c | sort -rn | head -n 10 | awk '{
 echo -e "--------------------------------------------------------"
 echo
 
-echo -e "${GREEN}SUCCESS:${RESET} Stream processing complete. Near-zero memory utilized."
+echo -e "${GREEN}SUCCESS:${RESET} Genomic annotation profiling completed."
 echo -e "${CYAN}================================================================${RESET}"
