@@ -2,15 +2,15 @@
 - Lightweight and stream-oriented genomic annotation profiling pipeline written in Bash and AWK
 - Uses Unix text-processing tools and fail-fast validation to analyze `Saccharomyces cerevisiae` annotation data      without loading the full dataset into a dataframe.
 
-## Project: Low-Memory Genomic Feature Stream Parser
+## Project: Genomic Annotation Feature Stream Parser
 *Focus areas: Stream I/O, POSIX Shell Scripting, Unix Test Processing, Genomic Annotation Profiling.*
 
 ### Motivation 
 Genome annotation tables such as `SGD_features.tab` contain structured records describing genes, replication origins, promoters, and other genomic features. This project explores how Unix text-processing tools can be used to inspect and summarize genomic annotation data efficiently without loading the entire dataset into a dataframe. The pipeline profiles annotation status, genomic feature classes, and Watson/Crick strand assignments using a stream-oriented Bash workdlow.
 
 ### Methodology & Software 
-*   **Pipeline Architecture:** The tool utilizes highly optimized, C-compiled Unix core utilities connected via standard POSIX streams (`stdout`/`stdin`). 
-*   **Fail-Fast Design:** To ensure maximum stability and security, the script implements strict bash safety controls:
+*   **Pipeline Architecture:** The tool uses standard Unix command-line utilities connected via standard POSIX streams (`stdout`/`stdin`). 
+*   **Fail-Fast Design:** To support reliable fail-fast execution, the script implements strict bash safety controls:
     ```bash
     set -ueo pipefail
     ```
