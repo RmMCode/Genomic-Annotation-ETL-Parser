@@ -3,7 +3,7 @@
 - Uses Unix text-processing tools and fail-fast validation to analyze `Saccharomyces cerevisiae` annotation data      without loading the full dataset into a dataframe.
 
 ## Project: Genomic Annotation Feature Stream Parser
-*Focus areas: Stream I/O, POSIX Shell Scripting, Unix Test Processing, Genomic Annotation Profiling.*
+*Focus areas: Stream I/O, POSIX Shell Scripting, Unix Text Processing, Genomic Annotation Profiling.*
 
 ### Motivation 
 Genome annotation tables such as `SGD_features.tab` contain structured records describing genes, replication origins, promoters, and other genomic features. This project explores how Unix text-processing tools can be used to inspect and summarize genomic annotation data efficiently without loading the entire dataset into a dataframe. The pipeline profiles annotation status, genomic feature classes, and Watson/Crick strand assignments using a stream-oriented Bash workdlow.
